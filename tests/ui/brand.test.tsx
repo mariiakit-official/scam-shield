@@ -41,7 +41,7 @@ describe("Safe chat formatting", () => {
 });
 
 describe("Living Shield welcome", () => {
-  beforeEach(() => { sessionStorage.clear(); document.documentElement.classList.remove("reduce-motion"); window.history.pushState({}, "", "/"); });
+  beforeEach(() => { sessionStorage.clear(); localStorage.clear(); document.documentElement.classList.remove("reduce-motion", "intro-pending"); window.history.pushState({}, "", "/"); });
   afterEach(() => { vi.useRealTimers(); });
   it("shows on the first visit to the home page only", () => {
     expect(shouldShowIntro()).toBe(true);
@@ -55,6 +55,25 @@ describe("Living Shield welcome", () => {
   it("is skipped when reduced motion is on (in-app setting)", () => {
     document.documentElement.classList.add("reduce-motion");
     expect(shouldShowIntro()).toBe(false);
+  });
+  it("is skipped when the in-app reduced-motion setting is saved, even before it is applied to the page", () => {
+    localStorage.setItem("scamshield.reducedMotion", "1");
+    expect(shouldShowIntro()).toBe(false);
+  });
+  it("keeps the home page hidden while the logo shows, then reveals it", () => {
+    vi.useFakeTimers();
+    document.documentElement.classList.add("intro-pending");
+    wrap(<WelcomeIntro />);
+    act(() => { vi.advanceTimersByTime(2000); });
+    expect(document.documentElement.classList.contains("intro-pending")).toBe(true);
+    act(() => { vi.advanceTimersByTime(1200); });
+    expect(document.documentElement.classList.contains("intro-pending")).toBe(false);
+  });
+  it("reveals the page at once when there is no intro (deep link)", () => {
+    window.history.pushState({}, "", "/learn");
+    document.documentElement.classList.add("intro-pending");
+    wrap(<WelcomeIntro />);
+    expect(document.documentElement.classList.contains("intro-pending")).toBe(false);
   });
   it("can be skipped, removes itself, and does not come back this session", () => {
     vi.useFakeTimers();

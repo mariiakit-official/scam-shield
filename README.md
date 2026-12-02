@@ -16,7 +16,7 @@
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white">
   <img alt="SQL Server" src="https://img.shields.io/badge/SQL%20Server-%2B%20SQLite-CC2927?logo=microsoftsqlserver&logoColor=white">
   <img alt="Claude" src="https://img.shields.io/badge/AI-Claude%20%7C%20Ollama-8B5CF6">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-204%20unit%20%C2%B7%2032%20e2e-0D9488">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-207%20unit%20%C2%B7%2032%20e2e-0D9488">
   <img alt="WCAG" src="https://img.shields.io/badge/accessibility-WCAG%202.2%20AA%20target-22D3EE">
 </p>
 
@@ -108,7 +108,7 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 | Suite | Count | What it covers |
 |---|---|---|
-| `npm test` | **204 passing** (4 skipped: SQL Server-only) | engine, services, permissions on in-memory **and** SQL repos, API, UI components, translations in 5 languages |
+| `npm test` | **207 passing** (4 skipped: SQL Server-only) | engine, services, permissions on in-memory **and** SQL repos, API, UI components, translations in 5 languages |
 | `npm run test:e2e` | **32 / 32 passing** | real server + database in a browser: sign-up, privacy step, business roles, tenant isolation, bulk upload, exports, keyboard, 200 % text, read-aloud, Academy, Recovery, chat, rating feedback |
 | axe-core | **0 serious/critical** | automated WCAG checks on the key pages, light and dark |
 

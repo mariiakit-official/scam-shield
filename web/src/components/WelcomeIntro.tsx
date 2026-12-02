@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
-import { shouldShowIntro, markIntroSeen } from "@/lib/welcome";
+import { shouldShowIntro, markIntroSeen, revealApp } from "@/lib/welcome";
 import Art from "@/components/brand/Art";
 
 const SHOW_MS = 3000; // change this number (milliseconds) to make the intro longer or shorter
@@ -29,6 +29,8 @@ export default function WelcomeIntro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  // The page underneath becomes visible as the intro starts fading out (or at once if there is no intro).
+  useEffect(() => { if (phase !== "show") revealApp(); }, [phase]);
 
   if (phase === "gone") return null;
   return (

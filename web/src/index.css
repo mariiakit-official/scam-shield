@@ -170,7 +170,7 @@ html.reduce-motion .lift:hover, html.reduce-motion .lift:focus-within { transfor
 /* Welcome intro (≈3 s, once per session, skippable, never with reduced motion) */
 .welcome-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
   background: radial-gradient(ellipse at 50% 40%, #192B46 0%, #101D3B 35%, #080E1C 75%); color: #F8FAFC;
-  animation: ss-fade 200ms ease-out both; transition: opacity 300ms var(--ease-out); cursor: pointer; }
+  transition: opacity 300ms var(--ease-out); cursor: pointer; }
 .welcome-leave { opacity: 0; pointer-events: none; }
 .welcome-net { position: absolute; inset: 0; opacity: .35;
   background-image: radial-gradient(circle, rgba(94, 234, 212, .55) 1px, transparent 1.5px), radial-gradient(circle, rgba(196, 181, 253, .4) 1px, transparent 1.5px);
