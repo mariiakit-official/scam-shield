@@ -1,0 +1,98 @@
+// Strings for the error codes and pages added by the local server (accounts, sessions, dev outbox).
+const en = {
+  "errors.email_taken": "An account with this email already exists. Sign in instead.",
+  "errors.invalid_credentials": "Invalid email or password.",
+  "errors.email_not_verified": "Please verify your email first — we sent you a new code.",
+  "errors.invalid_code": "That code is not correct.",
+  "errors.code_expired": "That code has expired. Ask for a new one.",
+  "errors.too_many_attempts": "Too many wrong codes. Ask for a new code.",
+  "errors.invalid_token": "This link is invalid or has expired. Ask for a new one.",
+  "errors.too_many_requests": "Too many attempts. Please wait a few minutes and try again.",
+  "errors.bad_origin": "Request blocked for your safety. Reload the page and try again.",
+  "errors.json_required": "Invalid request.",
+  "errors.validation.password.too_short": "Password must be at least 8 characters.",
+  "errors.validation.password.too_long": "Password is too long (max 200 characters).",
+  "errors.validation.full_name.invalid": "Please enter a name.",
+  "dev.outbox.title": "Dev email outbox",
+  "dev.outbox.note": "Local development only: emails are not sent. Verification codes, reset links and invitations appear here and in the server window.",
+  "dev.outbox.empty": "No emails yet.",
+};
+type Dict = Record<keyof typeof en, string>;
+
+const uk: Dict = {
+  "errors.email_taken": "Акаунт із цією адресою вже існує. Увійдіть.",
+  "errors.invalid_credentials": "Неправильна ел. пошта або пароль.",
+  "errors.email_not_verified": "Спершу підтвердьте ел. пошту — ми надіслали новий код.",
+  "errors.invalid_code": "Код неправильний.",
+  "errors.code_expired": "Термін дії коду минув. Попросіть новий.",
+  "errors.too_many_attempts": "Забагато неправильних кодів. Попросіть новий код.",
+  "errors.invalid_token": "Посилання недійсне або застаріле. Попросіть нове.",
+  "errors.too_many_requests": "Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз.",
+  "errors.bad_origin": "Запит заблоковано з міркувань безпеки. Оновіть сторінку й спробуйте ще раз.",
+  "errors.json_required": "Недійсний запит.",
+  "errors.validation.password.too_short": "Пароль має містити щонайменше 8 символів.",
+  "errors.validation.password.too_long": "Пароль задовгий (макс. 200 символів).",
+  "errors.validation.full_name.invalid": "Введіть ім'я.",
+  "dev.outbox.title": "Тестова поштова скринька",
+  "dev.outbox.note": "Лише для локальної розробки: листи не надсилаються. Коди, посилання для скидання пароля й запрошення з'являються тут і у вікні сервера.",
+  "dev.outbox.empty": "Листів поки немає.",
+};
+
+const es: Dict = {
+  "errors.email_taken": "Ya existe una cuenta con este correo. Inicie sesión.",
+  "errors.invalid_credentials": "Correo o contraseña incorrectos.",
+  "errors.email_not_verified": "Verifique primero su correo: le enviamos un código nuevo.",
+  "errors.invalid_code": "El código no es correcto.",
+  "errors.code_expired": "El código ha caducado. Pida uno nuevo.",
+  "errors.too_many_attempts": "Demasiados códigos incorrectos. Pida un código nuevo.",
+  "errors.invalid_token": "El enlace no es válido o ha caducado. Pida uno nuevo.",
+  "errors.too_many_requests": "Demasiados intentos. Espere unos minutos e inténtelo de nuevo.",
+  "errors.bad_origin": "Solicitud bloqueada por seguridad. Recargue la página e inténtelo de nuevo.",
+  "errors.json_required": "Solicitud no válida.",
+  "errors.validation.password.too_short": "La contraseña debe tener al menos 8 caracteres.",
+  "errors.validation.password.too_long": "La contraseña es demasiado larga (máx. 200 caracteres).",
+  "errors.validation.full_name.invalid": "Introduzca un nombre.",
+  "dev.outbox.title": "Buzón de correo de desarrollo",
+  "dev.outbox.note": "Solo para desarrollo local: no se envían correos. Los códigos, enlaces de restablecimiento e invitaciones aparecen aquí y en la ventana del servidor.",
+  "dev.outbox.empty": "Aún no hay correos.",
+};
+
+const pl: Dict = {
+  "errors.email_taken": "Konto z tym adresem już istnieje. Zaloguj się.",
+  "errors.invalid_credentials": "Nieprawidłowy e-mail lub hasło.",
+  "errors.email_not_verified": "Najpierw potwierdź e-mail — wysłaliśmy nowy kod.",
+  "errors.invalid_code": "Kod jest nieprawidłowy.",
+  "errors.code_expired": "Kod wygasł. Poproś o nowy.",
+  "errors.too_many_attempts": "Zbyt wiele błędnych kodów. Poproś o nowy kod.",
+  "errors.invalid_token": "Link jest nieprawidłowy lub wygasł. Poproś o nowy.",
+  "errors.too_many_requests": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
+  "errors.bad_origin": "Żądanie zablokowane ze względów bezpieczeństwa. Odśwież stronę i spróbuj ponownie.",
+  "errors.json_required": "Nieprawidłowe żądanie.",
+  "errors.validation.password.too_short": "Hasło musi mieć co najmniej 8 znaków.",
+  "errors.validation.password.too_long": "Hasło jest za długie (maks. 200 znaków).",
+  "errors.validation.full_name.invalid": "Podaj imię.",
+  "dev.outbox.title": "Testowa skrzynka e-mail",
+  "dev.outbox.note": "Tylko do lokalnego rozwoju: e-maile nie są wysyłane. Kody, linki resetu i zaproszenia pojawiają się tutaj i w oknie serwera.",
+  "dev.outbox.empty": "Brak e-maili.",
+};
+
+const fr: Dict = {
+  "errors.email_taken": "Un compte existe déjà avec cet e-mail. Connectez-vous.",
+  "errors.invalid_credentials": "E-mail ou mot de passe incorrect.",
+  "errors.email_not_verified": "Vérifiez d'abord votre e-mail — nous vous avons envoyé un nouveau code.",
+  "errors.invalid_code": "Ce code est incorrect.",
+  "errors.code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+  "errors.too_many_attempts": "Trop de codes erronés. Demandez un nouveau code.",
+  "errors.invalid_token": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
+  "errors.too_many_requests": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
+  "errors.bad_origin": "Requête bloquée pour votre sécurité. Rechargez la page et réessayez.",
+  "errors.json_required": "Requête invalide.",
+  "errors.validation.password.too_short": "Le mot de passe doit contenir au moins 8 caractères.",
+  "errors.validation.password.too_long": "Le mot de passe est trop long (200 caractères max.).",
+  "errors.validation.full_name.invalid": "Saisissez un nom.",
+  "dev.outbox.title": "Boîte d'envoi de développement",
+  "dev.outbox.note": "Développement local uniquement : aucun e-mail n'est envoyé. Les codes, liens de réinitialisation et invitations apparaissent ici et dans la fenêtre du serveur.",
+  "dev.outbox.empty": "Aucun e-mail pour l'instant.",
+};
+
+export const SERVER_STRINGS: Record<string, Dict> = { en, uk, es, pl, fr };

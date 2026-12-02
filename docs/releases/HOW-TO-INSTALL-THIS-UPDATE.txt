@@ -1,0 +1,41 @@
+Scam Shield AI - accessibility and setup update (November 23, 2026)
+==================================================================
+
+HOW TO INSTALL
+1. Back up your project: copy the folder
+   C:\Users\MariiaKit\Documents\Applications\ScamShield\scam-shield
+   somewhere safe (for example scam-shield-backup).
+2. Extract this zip INTO the scam-shield folder and choose "Replace the files in the destination".
+   (Your .env, database and node_modules are not in this zip and stay as they are.)
+3. Open a terminal in the scam-shield folder and run:   npm install
+   (one new package was added: nodemailer, for real email later)
+4. Optional, in your .env file:
+   - APP_URL=   (leave it empty on your own computer; the right address is used automatically)
+   - remove DEV_OUTBOX=true if you have it (not needed anymore)
+5. Check it:  npm run dev   -> http://localhost:5173
+6. Desktop icon: double-click windows\Create Desktop Shortcut.bat (once).
+
+WHAT CHANGED
+Production / configuration
+- The /dev/outbox page (everyone's sign-up codes) only works when nobody else can reach the server.
+- Production no longer breaks sign-in if .env still has the development address.
+- New: npm run prod (server), npm run app (desktop window), HOST=0.0.0.0 (phone on the same Wi-Fi).
+- Real email for later: SMTP_URL + MAIL_FROM in .env. Warnings for unsafe production settings.
+
+Desktop shortcut
+- App icon, install as an app from Edge/Chrome, windows\Start Scam Shield.bat and
+  windows\Create Desktop Shortcut.bat (see windows\README.txt).
+
+Accessibility (WCAG 2.1 AA)
+- Text size up to 200%; header and pages fit a phone screen even at 200%.
+- Read aloud for any page or selected text (speaker button in the header), with pause, speed and stop.
+- Keyboard shortcuts with Alt + Shift (Alt + Shift + K shows the list), can be turned off in Settings.
+- Every page has its own title; focus moves to the new page's heading.
+- Phone menu: focus moves into it, Esc closes it.
+- Sign-up code: time left, warning at 2 minutes, clear message when it expires.
+- New Accessibility page (footer link). Add your email in web\src\lib\site.ts (CONTACT_EMAIL).
+- All new text in English, Ukrainian, Spanish, Polish and French.
+
+TESTED (on Linux, not yet on Windows)
+- npm test: 153 passed.  npm run test:e2e: 25 of 25 passed, 0 serious accessibility issues.
+- The two .bat files could not be tested on Linux - please try them and tell me if anything fails.

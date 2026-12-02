@@ -1,0 +1,208 @@
+@import './styles/theme-palette.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* Reduced motion: honour both the OS setting and the in-app Settings toggle. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+/* High contrast: strong focus outline and underlined links everywhere. */
+html.contrast *:focus-visible { outline: 3px solid #ffff00 !important; outline-offset: 2px; box-shadow: none !important; }
+html.contrast a { text-decoration: underline; }
+html.contrast [class*="border"]:not(.border-transparent):not(.border-0) { border-color: #ffffff; }
+html.contrast [class*="bg-gradient"] { background-image: none !important; background-color: #000000; --c-white: 255 255 255; }
+html.contrast button[class*="bg-gradient"], html.contrast a[class*="bg-gradient"] { box-shadow: inset 0 0 0 2px #ffffff; }
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+}
+
+/* Read-aloud bar is fixed at the bottom: keep the end of the page visible above it. */
+body.reader-open { padding-bottom: 10rem; }
+
+/* Keyboard shortcuts window */
+.shortcuts-dialog::backdrop { background: rgb(2 6 23 / 0.55); }
+.shortcuts-dialog { margin: auto; }
+.kbd {
+  display: inline-block; min-width: 1.6em; padding: 0.05em 0.4em; border-radius: 0.3rem; text-align: center;
+  border: 1px solid rgb(var(--c-slate-300)); border-bottom-width: 2px; background: rgb(var(--c-slate-50));
+  font: 600 0.8em/1.4 var(--font-mono); color: rgb(var(--c-slate-900));
+}
+html.contrast .kbd { border-color: #ffffff; }
+
+/* With large text a sticky header would cover much of a phone or small laptop screen: let it scroll away. */
+@media (max-width: 1023px), (max-height: 600px) {
+  html.text-large .site-header { position: relative; }
+}
+
+/* Reflow at large text sizes: long words wrap instead of pushing the page sideways,
+   flexible columns may shrink, and file pickers never get wider than the screen. */
+html.text-large body { overflow-wrap: anywhere; }
+.flex-1 { min-width: 0; }
+input[type="file"] { max-width: 100%; }
+
+/* ───────────── Living Shield: motion system ─────────────
+   Durations: hover 150ms · buttons 120ms · pages 200ms · cards 250ms · chat 250ms · completion 700ms · intro 1.5s.
+   Only transform/opacity are animated. The reduce-motion rules above switch all of this off. */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes ss-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ss-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-pop { 0% { opacity: 0; transform: scale(.92); } 60% { opacity: 1; transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes ss-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ss-dash { to { stroke-dashoffset: -40; } }
+@keyframes ss-scan { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-22px, -10px); } }
+@keyframes ss-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(45, 212, 191, 0)); } 50% { filter: drop-shadow(0 0 14px rgba(45, 212, 191, .55)); } }
+@keyframes ss-blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes ss-orbit-light { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.page-enter { animation: ss-fade-up 200ms var(--ease-out) both; }
+.reveal { animation: ss-fade-up 250ms var(--ease-out) both; }
+.pop-in { animation: ss-pop 700ms var(--ease-out) both; }
+.chat-enter { animation: ss-fade-up 250ms var(--ease-out) both; transform-origin: bottom right; }
+
+.art .art-scan, .art .art-blink { transform-box: fill-box; transform-origin: center; }
+.pillar:hover .art-scan, .pillar:focus-within .art-scan { animation: ss-scan 900ms var(--ease-in-out) 1; }
+.pillar:hover .art-glow, .pillar:focus-within .art-glow, .pillar:hover .art-pages, .pillar:focus-within .art-pages { animation: ss-glow 900ms var(--ease-in-out) 1; }
+.assistant-art-live .art-blink { animation: ss-blink 900ms var(--ease-in-out) 1 200ms; }
+.assistant-thinking .art { animation: ss-glow 1.2s var(--ease-in-out) infinite; }
+
+.living-shield-float { animation: ss-float 6s var(--ease-in-out) infinite; }
+.living-link { stroke-dasharray: 4 6; animation: ss-dash 3s linear infinite; }
+.lift { transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+.lift:hover, .lift:focus-within { transform: translateY(-3px); box-shadow: 0 12px 30px -12px rgba(8, 14, 28, .35); }
+html.reduce-motion .lift:hover, html.reduce-motion .lift:focus-within { transform: none; }
+@media (prefers-reduced-motion: reduce) { .lift:hover, .lift:focus-within { transform: none; } }
+
+/* Welcome intro (≈3 s, once per session, skippable, never with reduced motion) */
+.welcome-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #192B46 0%, #101D3B 35%, #080E1C 75%); color: #F8FAFC;
+  animation: ss-fade 200ms ease-out both; transition: opacity 300ms var(--ease-out); cursor: pointer; }
+.welcome-leave { opacity: 0; pointer-events: none; }
+.welcome-net { position: absolute; inset: 0; opacity: .35;
+  background-image: radial-gradient(circle, rgba(94, 234, 212, .55) 1px, transparent 1.5px), radial-gradient(circle, rgba(196, 181, 253, .4) 1px, transparent 1.5px);
+  background-size: 44px 44px, 71px 71px; background-position: 0 0, 22px 30px; animation: ss-fade 600ms ease-out both; }
+.welcome-content { position: relative; text-align: center; padding: 1rem; }
+.welcome-shield { display: inline-block; animation: ss-pop 900ms var(--ease-out) 150ms both, ss-glow 1200ms var(--ease-in-out) 900ms 1; }
+.welcome-name { margin-top: 1rem; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -.01em; animation: ss-fade-up 500ms var(--ease-out) 700ms both; }
+.welcome-slogan { margin-top: .35rem; font-size: clamp(1rem, 2.2vw, 1.25rem); color: #5EEAD4; animation: ss-fade-up 500ms var(--ease-out) 1200ms both; }
+.welcome-pillars { margin-top: .75rem; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: #C4B5FD; animation: ss-fade-up 500ms var(--ease-out) 1700ms both; }
+.welcome-skip { position: absolute; right: 1rem; bottom: 1rem; border-radius: 9999px; border: 1px solid rgba(248, 250, 252, .35); padding: .45rem 1rem; font-size: .85rem; color: #F8FAFC; background: rgba(8, 14, 28, .4); }
+.welcome-skip:focus-visible { outline: 3px solid #5EEAD4; outline-offset: 2px; }
+
+/* Brand surfaces (hero, challenge, chat header) */
+.brand-surface { background: radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, .22), transparent 55%), radial-gradient(ellipse at 10% 90%, rgba(13, 148, 136, .28), transparent 50%), linear-gradient(160deg, #101D3B 0%, #080E1C 100%); color: #F8FAFC; }
+.brand-dots { background-image: radial-gradient(circle, rgba(94, 234, 212, .35) 1px, transparent 1.5px); background-size: 32px 32px; }
+.brand-gradient-text { background: linear-gradient(90deg, #5EEAD4, #22D3EE 45%, #C4B5FD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.contrast .brand-surface { background: #000; }
+html.contrast .brand-gradient-text { background: none; color: #ffffff; }
+
+/* Route-change focus lands on the page heading (for screen readers). A mouse user should not see a box
+   around a heading; keyboard users still get the visible focus ring through :focus-visible. */
+h1[tabindex="-1"]:focus:not(:focus-visible), h2[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+/* Dark theme: Living Shield midnight surfaces (light and high-contrast themes are unchanged). */
+html.dark:not(.contrast) { --c-slate-50: 8 14 28; --c-white: 17 24 39; --c-slate-100: 16 29 59; }
+html.dark:not(.contrast) input::placeholder, html.dark:not(.contrast) textarea::placeholder { color: #94A3B8; opacity: 1; }
+html.dark:not(.contrast) input:-webkit-autofill { -webkit-text-fill-color: #F8FAFC; box-shadow: 0 0 0 1000px #111827 inset; }
+/* Dark theme form fields: no grey browser default. Zero specificity, so any bg-* class on a field still wins. */
+:where(html.dark:not(.contrast)) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) {
+  background-color: rgb(var(--c-white)); color: rgb(var(--c-slate-900));
+}
+.shield-working .art { animation: ss-glow 1.4s var(--ease-in-out) infinite; }
+mark.sign { background: rgb(var(--c-amber-200)); color: inherit; border-radius: .2rem; padding: 0 .15rem; box-shadow: inset 0 -2px 0 rgb(var(--c-amber-600)); }
+/* Light theme: native dropdowns get a white field instead of the browser's grey (classes still win). */
+:where(html:not(.dark)) :where(select) { background-color: #ffffff; }
